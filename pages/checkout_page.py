@@ -11,18 +11,33 @@ class CheckoutPage(BasePage):
     POSTAL_CODE = (By.NAME, "postalCode")
     CONTINUE = (By.ID, "continue")
     CANCEL = (By.ID, "cancel")
-    ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
+    ERROR = (By.CSS_SELECTOR, "[data-test='error']")
 
-    def fill_information(self, first_name, last_name, postal_code):
-        self.wait.until(EC.visibility_of_element_located(self.FIRST_NAME)).send_keys(first_name)
-        self.driver.find_element(*self.LAST_NAME).send_keys(last_name)
-        self.driver.find_element(*self.POSTAL_CODE).send_keys(postal_code)
+    def wait_for_page(self):
+        self.wait.until(EC.url_contains("checkout-step-one.html"))
 
-    def click_continue(self):
+    def fill_info(self, first, last, postal):
+        for locator, value in (
+            (self.FIRST_NAME, first),
+            (self.LAST_NAME, last),
+            (self.POSTAL_CODE, postal),
+        ):
+            field = self.wait.until(EC.visibility_of_element_located(locator))
+            field.clear()
+            field.send_keys(value)
+
+    def continue_checkout(self):
         self.wait.until(EC.element_to_be_clickable(self.CONTINUE)).click()
 
-    def click_cancel(self):
+    def cancel(self):
         self.wait.until(EC.element_to_be_clickable(self.CANCEL)).click()
 
     def get_error_message(self):
-        return self.wait.until(EC.visibility_of_element_located(self.ERROR_MESSAGE)).text
+        return self.wait.until(EC.visibility_of_element_located(self.ERROR)).text
+
+    def get_postal_value(self):
+        field = self.wait.until(EC.visibility_of_element_located(self.POSTAL_CODE))
+        return field.get_attribute("value")
+
+    def wait_for_overview(self):
+        self.wait.until(EC.text_to_be_present_in_element(self.TITLE, "Checkout: Overview"))

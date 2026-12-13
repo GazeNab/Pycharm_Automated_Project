@@ -15,6 +15,9 @@ class LoginPage(BasePage):
         self.driver.find_element(*self.PASSWORD).send_keys(password)
         self.driver.find_element(*self.LOGIN_BUTTON).click()
 
+    def wait_until_loaded(self):
+        self.wait.until(EC.url_contains("inventory.html"))
+
     def enter_password(self, password):
         self.wait.until(EC.visibility_of_element_located(self.PASSWORD)).send_keys(password)
 

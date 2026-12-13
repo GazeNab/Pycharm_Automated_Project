@@ -5,48 +5,32 @@ from pages.base_page import BasePage
 
 
 class OverviewPage(BasePage):
-    # Checkout overview
-    TITLE = (By.CSS_SELECTOR, ".title")
-    CART_ITEMS = (By.CSS_SELECTOR, ".cart_item")
-    ITEM_TOTAL = (By.CSS_SELECTOR, ".summary_subtotal_label")
-    TAX = (By.CSS_SELECTOR, ".summary_tax_label")
-    TOTAL = (By.CSS_SELECTOR, ".summary_total_label")
+    ITEM_NAMES = (By.CSS_SELECTOR, ".cart_item .inventory_item_name")
+    SUBTOTAL = (By.CSS_SELECTOR, "[data-test='subtotal-label']")
+    TAX = (By.CSS_SELECTOR, "[data-test='tax-label']")
+    TOTAL = (By.CSS_SELECTOR, "[data-test='total-label']")
     CANCEL = (By.ID, "cancel")
     FINISH = (By.ID, "finish")
 
-    # Order complete
-    COMPLETE_HEADER = (By.CSS_SELECTOR, ".complete-header")
-    BACK_HOME = (By.ID, "back-to-products")
-    CART_BADGE = (By.CSS_SELECTOR, ".shopping_cart_badge")
+    def get_item_names(self):
+        self.wait.until(EC.visibility_of_element_located(self.ITEM_NAMES))
+        return [e.text for e in self.driver.find_elements(*self.ITEM_NAMES)]
 
-    @staticmethod
-    def _parse_amount(text):
-        return float(text.split("$")[-1])
-
-    def get_item_count(self):
-        self.wait.until(EC.visibility_of_element_located(self.TITLE))
-        return len(self.driver.find_elements(*self.CART_ITEMS))
+    def _get_amount(self, locator):
+        text = self.wait.until(EC.visibility_of_element_located(locator)).text
+        return float(text.split("$")[1])
 
     def get_item_total(self):
-        return self._parse_amount(self.wait.until(EC.visibility_of_element_located(self.ITEM_TOTAL)).text)
+        return self._get_amount(self.SUBTOTAL)
 
     def get_tax(self):
-        return self._parse_amount(self.wait.until(EC.visibility_of_element_located(self.TAX)).text)
+        return self._get_amount(self.TAX)
 
     def get_total(self):
-        return self._parse_amount(self.wait.until(EC.visibility_of_element_located(self.TOTAL)).text)
+        return self._get_amount(self.TOTAL)
 
-    def click_cancel(self):
+    def cancel(self):
         self.wait.until(EC.element_to_be_clickable(self.CANCEL)).click()
 
-    def click_finish(self):
+    def finish(self):
         self.wait.until(EC.element_to_be_clickable(self.FINISH)).click()
-
-    def get_complete_header(self):
-        return self.wait.until(EC.visibility_of_element_located(self.COMPLETE_HEADER)).text
-
-    def click_back_home(self):
-        self.wait.until(EC.element_to_be_clickable(self.BACK_HOME)).click()
-
-    def is_cart_badge_displayed(self):
-        return self.is_visible(self.CART_BADGE)
