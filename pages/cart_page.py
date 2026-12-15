@@ -9,6 +9,7 @@ class CartPage(BasePage):
     TITLE = (By.CSS_SELECTOR, ".title")
     CART_LIST = (By.CSS_SELECTOR, ".cart_list")
     CART_ITEMS = (By.CSS_SELECTOR, ".cart_item")
+    CART_QUANTITY = (By.CSS_SELECTOR, ".cart_quantity")
     ITEM_NAMES = (By.CSS_SELECTOR, ".cart_item .inventory_item_name")
     ITEM_PRICES = (By.CSS_SELECTOR, ".cart_item .inventory_item_price")
     CONTINUE_SHOPPING = (By.ID, "continue-shopping")
@@ -54,3 +55,7 @@ class CartPage(BasePage):
 
     def wait_for_checkout_page(self):
         self.wait.until(EC.url_contains("checkout-step-one.html"))
+
+    def get_quantities(self):
+        self.wait.until(EC.visibility_of_all_elements_located(self.CART_QUANTITY))
+        return [e.text for e in self.driver.find_elements(*self.CART_QUANTITY)]

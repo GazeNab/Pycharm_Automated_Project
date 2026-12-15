@@ -1,5 +1,5 @@
 import pytest
-
+from utilities.flows import login_as
 from config.config import PASSWORD, USERNAME
 from pages.login_page import LoginPage
 
@@ -48,3 +48,7 @@ def test_login_fields_empty_on_load(driver):  # TC-LOGIN-009 (ADDED): If empty a
 
     assert login_page.get_username_value() == ""
     assert login_page.get_password_value() == ""
+
+def test_slow_account_reaches_inventory(driver):  # TC-LOGIN-010: Using sa performance glitch user
+    inventory = login_as(driver, "performance_glitch_user")
+    assert inventory.get_title() == "Products"

@@ -1,4 +1,6 @@
 import pytest
+from utilities.flows import login_as
+from pages.cart_page import CartPage
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
@@ -87,3 +89,10 @@ def test_cart_item_count_matches_added(driver, inventory):
     inventory.open_cart()
     cart = CartPage(driver)
     assert cart.get_item_count() == 3
+
+# TC-CART-009: If kada usa ka product sa cart has quantity 1
+def test_cart_item_quantity_is_one(driver):
+    inventory = login_as(driver, "visual_user")
+    inventory.add_to_cart("Sauce Labs Backpack")
+    inventory.open_cart()
+    assert CartPage(driver).get_quantities() == ["1"]

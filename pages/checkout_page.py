@@ -41,3 +41,6 @@ class CheckoutPage(BasePage):
 
     def wait_for_overview(self):
         self.wait.until(EC.text_to_be_present_in_element(self.TITLE, "Checkout: Overview"))
+
+    def is_continue_enabled(self):
+        return self.wait.until(EC.element_to_be_clickable((By.ID, "continue"))).is_enabled()

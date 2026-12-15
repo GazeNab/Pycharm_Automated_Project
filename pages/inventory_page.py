@@ -64,6 +64,18 @@ class InventoryPage(BasePage):
         dropdown = self.wait.until(EC.element_to_be_clickable(self.SORT_DROPDOWN))
         Select(dropdown).select_by_value(value)
 
+    def get_sort_selected(self):
+        return Select(self.driver.find_element(*self.SORT_DROPDOWN)).first_selected_option.text
+
+    def get_price_labels(self):
+        self.wait.until(EC.visibility_of_all_elements_located(self.ITEM_PRICES))
+        return [e.text for e in self.driver.find_elements(*self.ITEM_PRICES)]
+
+    def open_product_details(self, name):
+        locator = (By.XPATH, f"//div[@class='inventory_item_name' and text()='{name}']")
+        self.wait.until(EC.element_to_be_clickable(locator)).click()
+        self.wait.until(EC.url_contains("inventory-item.html"))
+
     def get_cart_badge_count(self):
         if not self.is_visible(self.CART_BADGE):
             return 0

@@ -1,4 +1,5 @@
 import pytest
+from utilities.flows import login_as
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from config.config import USERNAME, PASSWORD
@@ -117,3 +118,22 @@ def test_every_product_has_image(inventory):
     assert len(images) == 6
     for image in images:
         assert image.get_attribute("src") != ""
+
+# TC-PROD-016: If mo sort dropdown to Name (A to Z)
+def test_sort_default_is_name_a_to_z(driver):
+    inventory = login_as(driver, "visual_user")
+    assert inventory.get_sort_selected() == "Name (A to Z)"
+
+
+# TC-PROD-017: If tanan product price starts with a dollar sign
+def test_prices_start_with_dollar_sign(driver):
+    inventory = login_as(driver, "error_user")
+    for label in inventory.get_price_labels():
+        assert label.startswith("$")
+
+
+# TC-PROD-018: If mo click ka og product name mo open sa details page
+def test_product_name_opens_details(driver):
+    inventory = login_as(driver, "problem_user")
+    inventory.open_product_details("Sauce Labs Backpack")
+    assert "inventory-item.html" in driver.current_url

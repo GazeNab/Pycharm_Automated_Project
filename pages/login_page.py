@@ -32,3 +32,6 @@ class LoginPage(BasePage):
 
     def get_password_value(self):
         return self.driver.find_element(*self.PASSWORD).get_attribute("value")
+    
+    def is_finish_enabled(self):
+        return self.wait.until(EC.element_to_be_clickable(self.FINISH)).is_enabled()

@@ -1,4 +1,5 @@
 import pytest
+from utilities.flows import reach_checkout_info, reach_overview
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
@@ -129,3 +130,15 @@ def test_click_finish(driver, overview):
 # TC-OVR-007: If ang total equals subtotal plus tax
 def test_total_equals_subtotal_plus_tax(overview):
     assert round(overview.get_item_total() + overview.get_tax(), 2) == overview.get_total()
+
+# TC-CHK-008: Sa error user
+def test_continue_button_enabled(driver):
+    checkout = reach_checkout_info(driver, "error_user")
+    assert checkout.is_continue_enabled()
+
+
+# TC-OVR-008: Sa problem user
+def test_finish_button_enabled(driver):
+    overview = reach_overview(driver, "problem_user")
+    assert overview.is_finish_enabled()
+
