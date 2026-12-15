@@ -36,7 +36,11 @@ class CartPage(BasePage):
         locator = (By.CSS_SELECTOR, f"[data-test='remove-{slug}']")
 
         def click_until_removed(driver):
-            buttons = driver.find_elements(*locator)
+            driver.implicitly_wait(0)
+            try:
+                buttons = driver.find_elements(*locator)
+            finally:
+                driver.implicitly_wait(5)
             if not buttons:
                 return True
             try:
@@ -56,6 +60,4 @@ class CartPage(BasePage):
     def wait_for_checkout_page(self):
         self.wait.until(EC.url_contains("checkout-step-one.html"))
 
-    def get_quantities(self):
-        self.wait.until(EC.visibility_of_all_elements_located(self.CART_QUANTITY))
-        return [e.text for e in self.driver.find_elements(*self.CART_QUANTITY)]
+    

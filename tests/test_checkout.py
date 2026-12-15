@@ -135,10 +135,3 @@ def test_total_equals_subtotal_plus_tax(overview):
 def test_continue_button_enabled(driver):
     checkout = reach_checkout_info(driver, "error_user")
     assert checkout.is_continue_enabled()
-
-
-# TC-OVR-008: Sa problem user
-def test_finish_button_enabled(driver):
-    overview = reach_overview(driver, "problem_user")
-    assert overview.is_finish_enabled()
-

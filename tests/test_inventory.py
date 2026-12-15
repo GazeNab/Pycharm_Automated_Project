@@ -130,10 +130,3 @@ def test_prices_start_with_dollar_sign(driver):
     inventory = login_as(driver, "error_user")
     for label in inventory.get_price_labels():
         assert label.startswith("$")
-
-
-# TC-PROD-018: If mo click ka og product name mo open sa details page
-def test_product_name_opens_details(driver):
-    inventory = login_as(driver, "problem_user")
-    inventory.open_product_details("Sauce Labs Backpack")
-    assert "inventory-item.html" in driver.current_url

@@ -1,6 +1,6 @@
 # SauceDemo Automation Project
 
-Automated web application tests for [SauceDemo](https://www.saucedemo.com/) using Python, pytest, and Selenium WebDriver. The suite covers login, product inventory, shopping cart, checkout, order completion, and logout, with 50 test cases in total.
+Automated web application tests for [SauceDemo](https://www.saucedemo.com/) using Python, pytest, and Selenium WebDriver. The suite contains 58 test cases covering login, product inventory, shopping cart, checkout, order completion, and logout.
 
 Final project for IT-TESTQUA31 (Software Testing & Quality Assurance), University of Cebu South, Inc.
 
@@ -15,12 +15,12 @@ Final project for IT-TESTQUA31 (Software Testing & Quality Assurance), Universit
 
 ```
 SauceDemo_Automation_Project/
-├── config/          # Base URL and test account settings
+├── config/          # Base URL, test account, and browser settings
 ├── pages/           # Page Object Model classes (one per page)
 ├── reports/         # HTML test report (test_report.html)
-├── screenshots/     # Screenshots captured on test failure
+├── screenshots/     # Screenshots saved when a test fails
 ├── tests/           # Test modules
-├── utilities/       # Helper functions
+├── utilities/       # helpers.py (parse_price) and flows.py (login and checkout helpers)
 ├── conftest.py      # Shared WebDriver fixture and failure screenshot hook
 ├── pytest.ini       # pytest configuration
 └── requirements.txt # Python dependencies
@@ -30,13 +30,13 @@ SauceDemo_Automation_Project/
 
 | Module | File | Test Cases |
 |---|---|---|
-| A. Login | `tests/test_login.py` | 8 |
-| B. Product Inventory | `tests/test_inventory.py` | 14 |
-| C. Shopping Cart | `tests/test_cart.py` | 8 |
-| D. Checkout Information | `tests/test_checkout.py` | 7 |
-| E. Checkout Overview | `tests/test_checkout.py` | 6 |
-| F. Order Completion and Logout | `tests/test_order.py`, `tests/test_logout.py` | 7 |
-| **Total** | | **50** |
+| Login | `tests/test_login.py` | 10 |
+| Product Inventory | `tests/test_inventory.py` | 17 |
+| Shopping Cart | `tests/test_cart.py` | 9 |
+| Checkout Information | `tests/test_checkout.py` | 8 |
+| Checkout Overview | `tests/test_checkout.py` | 7 |
+| Order Completion and Logout | `tests/test_order.py`, `tests/test_logout.py` | 7 |
+| **Total** | | **58** |
 
 ## Setup
 
@@ -49,14 +49,14 @@ SauceDemo_Automation_Project/
 
 2. Create and activate a virtual environment:
 
-   ```bash
+   ```powershell
    python -m venv .venv
-   .venv\Scripts\activate
+   .venv\Scripts\Activate.ps1
    ```
 
 3. Install the dependencies:
 
-   ```bash
+   ```powershell
    pip install -r requirements.txt
    ```
 
@@ -64,34 +64,40 @@ SauceDemo_Automation_Project/
 
 Run the full suite:
 
-```bash
-pytest
+```powershell
+pytest -v
 ```
 
 Run one module:
 
-```bash
+```powershell
 pytest tests/test_cart.py -v
 ```
 
 Generate the HTML report:
 
-```bash
+```powershell
 pytest --html=reports/test_report.html --self-contained-html
 ```
 
-Open `reports/test_report.html` in a browser to view the results. Screenshots of any failed test are saved to `screenshots/`.
+Open `reports/test_report.html` in a browser to view the results. Screenshots of failed tests are saved to `screenshots/`.
 
 ## Test Accounts
 
-The tests use the accounts listed on the SauceDemo login page:
+Most tests use `standard_user`. Targeted tests use the other accounts listed on the SauceDemo login page. All accounts use the password `secret_sauce`.
 
-- `standard_user` / `secret_sauce`
-- `locked_out_user` / `secret_sauce` (used for negative login tests)
-- `invalid_user` (used for negative login tests)
+| Account | Used for |
+|---|---|
+| `standard_user` | Main scenarios |
+| `locked_out_user` | Negative login test |
+| `problem_user` | Account-specific tests |
+| `performance_glitch_user` | Account-specific login test |
+| `error_user` | Account-specific tests |
+| `visual_user` | Account-specific tests |
+
+The other accounts do not always behave like `standard_user`. Some tests pass on these accounts, and manual testing found defects on them. These are recorded in the Defect/Bug Report.
 
 ## Notes
 
-- Chrome's password breach warning is disabled in the `driver` fixture in `conftest.py`, so it does not interrupt the `secret_sauce` login.
-- Each test resets the app state through the burger menu where needed, so tests do not depend on each other.
-- The suite uses explicit waits, not fixed sleeps.
+- Chrome's password breach warning is turned off in the `driver` fixture in `conftest.py`, so it does not interrupt logins with `secret_sauce`.
+- Tests use explicit waits (`WebDriverWait`), not fixed sleeps.
