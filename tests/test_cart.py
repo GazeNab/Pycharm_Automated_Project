@@ -15,7 +15,7 @@ def inventory(driver):
     return page
 
 
-# TC-CART-001: Open shopping cart
+# TC-CART-001: Mo open shopping cart
 def test_open_shopping_cart(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.open_cart()
@@ -23,7 +23,7 @@ def test_open_shopping_cart(driver, inventory):
     assert cart.get_title() == "Your Cart"
 
 
-# TC-CART-002: Verify selected product
+# TC-CART-002: Mo verify sa product
 def test_verify_selected_product(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.open_cart()
@@ -31,7 +31,7 @@ def test_verify_selected_product(driver, inventory):
     assert cart.get_item_names() == ["Sauce Labs Backpack"]
 
 
-# TC-CART-003: Verify product price
+# TC-CART-003: Mo verify sa product price
 def test_verify_product_price(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.open_cart()
@@ -39,7 +39,7 @@ def test_verify_product_price(driver, inventory):
     assert cart.get_item_prices() == [29.99]
 
 
-# TC-CART-004: Remove product from cart
+# TC-CART-004: Mo remove og product sa cart
 def test_remove_product_from_cart(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.add_to_cart("Sauce Labs Bike Light")
@@ -49,7 +49,7 @@ def test_remove_product_from_cart(driver, inventory):
     assert cart.get_item_names() == ["Sauce Labs Bike Light"]
 
 
-# TC-CART-005: Remove all products
+# TC-CART-005: Mo remove all products
 def test_remove_all_products(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.add_to_cart("Sauce Labs Bike Light")
@@ -60,7 +60,7 @@ def test_remove_all_products(driver, inventory):
     assert cart.get_item_count() == 0
 
 
-# TC-CART-006: Continue shopping
+# TC-CART-006: Mo test sa continue shopping
 def test_continue_shopping(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.open_cart()
@@ -70,7 +70,7 @@ def test_continue_shopping(driver, inventory):
     assert "inventory.html" in driver.current_url
 
 
-# TC-CART-007: Proceed to checkout
+# TC-CART-007: Mo test sa proceed sa checkout
 def test_proceed_to_checkout(driver, inventory):
     inventory.add_to_cart("Sauce Labs Backpack")
     inventory.open_cart()
@@ -80,7 +80,7 @@ def test_proceed_to_checkout(driver, inventory):
     assert "checkout-step-one.html" in driver.current_url
 
 
-# TC-CART-008 (ADDED): Cart item count matches the number of products added
+# TC-CART-008: Mo test sa cart item if same sa addded products
 def test_cart_item_count_matches_added(driver, inventory):
     for name in ["Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Bolt T-Shirt"]:
         inventory.add_to_cart(name)

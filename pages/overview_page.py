@@ -1,3 +1,4 @@
+from utilities.helpers import parse_price
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -18,7 +19,7 @@ class OverviewPage(BasePage):
 
     def _get_amount(self, locator):
         text = self.wait.until(EC.visibility_of_element_located(locator)).text
-        return float(text.split("$")[1])
+        return parse_price(text)
 
     def get_item_total(self):
         return self._get_amount(self.SUBTOTAL)

@@ -26,3 +26,9 @@ class LoginPage(BasePage):
 
     def get_error_message(self):
         return self.wait.until(EC.visibility_of_element_located(self.ERROR_MESSAGE)).text
+
+    def get_username_value(self):
+        return self.wait.until(EC.visibility_of_element_located(self.USERNAME)).get_attribute("value")
+
+    def get_password_value(self):
+        return self.driver.find_element(*self.PASSWORD).get_attribute("value")

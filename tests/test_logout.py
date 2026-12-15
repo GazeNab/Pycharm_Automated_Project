@@ -14,14 +14,14 @@ def logged_in(driver):
     return inventory
 
 
-# TC-ORD-004: Logout from application
+# TC-ORD-004: Mo test if sogout sa web
 def test_logout_returns_to_login(driver, logged_in):
     logged_in.logout()
     login = LoginPage(driver)
     assert login.is_visible(LoginPage.LOGIN_BUTTON)
 
 
-# TC-ORD-005: Access inventory after logout
+# TC-ORD-005: Mo test if maka access after logout
 def test_access_inventory_after_logout(driver, logged_in):
     logged_in.logout()
     login = LoginPage(driver)

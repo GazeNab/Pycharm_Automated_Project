@@ -11,6 +11,7 @@ class InventoryPage(BasePage):
     ITEM_NAMES = (By.CSS_SELECTOR, ".inventory_item_name")
     ITEM_PRICES = (By.CSS_SELECTOR, ".inventory_item_price")
     ITEM_DESCRIPTIONS = (By.CSS_SELECTOR, ".inventory_item_desc")
+    ITEM_IMAGES = (By.CSS_SELECTOR, "img.inventory_item_img")
     SORT_DROPDOWN = (By.CSS_SELECTOR, ".product_sort_container")
     CART_BADGE = (By.CSS_SELECTOR, ".shopping_cart_badge")
     CART_LINK = (By.CSS_SELECTOR, ".shopping_cart_link")
@@ -78,3 +79,7 @@ class InventoryPage(BasePage):
     def logout(self):
         self.wait.until(EC.element_to_be_clickable(self.BURGER_BUTTON)).click()
         self.wait.until(EC.element_to_be_clickable(self.LOGOUT_LINK)).click()
+
+    def get_product_images(self):
+        self.wait.until(EC.visibility_of_all_elements_located(self.ITEM_IMAGES))
+        return self.driver.find_elements(*self.ITEM_IMAGES)

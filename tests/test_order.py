@@ -30,31 +30,31 @@ def complete(driver):
     return page
 
 
-# TC-ORD-001: Complete successful transaction
+# TC-ORD-001: If successful ang transaction
 def test_successful_transaction(complete):
     assert complete.get_header() == "Thank you for your order!"
 
 
-# TC-ORD-002: Verify success message
+# TC-ORD-002: If sakto ang success ang message
 def test_success_message(complete):
     assert complete.get_text() == (
         "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
     )
 
 
-# TC-ORD-003: Click Back Home
+# TC-ORD-003: If maka click back home
 def test_click_back_home(driver, complete):
     complete.back_home()
     InventoryPage(driver).wait_until_loaded()
     assert "inventory.html" in driver.current_url
 
 
-# TC-ORD-006 (ADDED): Completion page title
+# TC-ORD-006: If naa bay complete title
 def test_completion_page_title(complete):
     assert complete.get_title() == "Checkout: Complete!"
 
 
-# TC-ORD-007 (ADDED): Cart is empty after a completed order
+# TC-ORD-007 (ADDED): If empty ang cart afer a complete order
 def test_cart_empty_after_order(driver, complete):
     complete.back_home()
     inventory = InventoryPage(driver)
